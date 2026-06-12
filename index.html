@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sans titre – Figma</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 57'%3E%3Cpath fill='%231abcfe' d='M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z'/%3E%3Cpath fill='%230acf83' d='M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z'/%3E%3Cpath fill='%23ff7262' d='M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z'/%3E%3Cpath fill='%23f24e1e' d='M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z'/%3E%3Cpath fill='%23a259ff' d='M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-left" role="toolbar" aria-label="Barre d'outils">
+      <button id="btn-menu" class="tb-btn logo-btn" aria-haspopup="menu" aria-label="Menu principal" data-tip="Menu principal">
+        <svg width="15" height="22" viewBox="0 0 38 57" aria-hidden="true">
+          <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+          <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+          <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+          <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+          <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+        </svg>
+        <svg class="chev" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5l3 3 3-3" fill="none" stroke="currentColor"/></svg>
+      </button>
+      <div class="tb-sep" role="separator"></div>
+
+      <button class="tb-btn tool-btn" data-tool="move" aria-pressed="true" aria-label="Déplacer (V)" data-tip="Déplacer — V">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.2 2.8l8.6 7.3-4.1.7 2.3 4.6-1.9.9-2.3-4.6-2.6 3z" fill="currentColor"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="frame" aria-pressed="false" aria-label="Frame (F)" data-tip="Frame — F">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.5 1.5v15M12.5 1.5v15M1.5 5.5h15M1.5 12.5h15" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="rect" aria-pressed="false" aria-label="Rectangle (R)" data-tip="Rectangle — R">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse (O)" data-tip="Ellipse — O">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="line" aria-pressed="false" aria-label="Ligne (L)" data-tip="Ligne — L">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="text" aria-pressed="false" aria-label="Texte (T)" data-tip="Texte — T">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 5.5v-2h11v2M9 3.5v11M7 14.5h4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="tb-btn tool-btn" data-tool="hand" aria-pressed="false" aria-label="Main (H)" data-tip="Main — H">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 9V3.8a1 1 0 0 1 2 0V8m0-4.6a1 1 0 0 1 2 0V8m0-3.4a1 1 0 0 1 2 0v5.9c0 2.8-1.8 4.8-4.4 4.8-2 0-3-.8-4-2.4L2.8 10c-.5-.8.7-1.8 1.5-1.1l1.2 1.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <span id="file-name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nom du fichier">Sans titre</span>
+      <svg class="chev" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5l3 3 3-3" fill="none" stroke="currentColor"/></svg>
+    </div>
+
+    <div class="topbar-right">
+      <div class="avatar" title="francklebas@pm.me" aria-label="Franck">F</div>
+      <button id="btn-share" class="share-btn">Partager</button>
+      <button id="btn-zoom" class="tb-btn zoom-btn" aria-haspopup="menu" aria-label="Options de zoom">
+        <span id="zoom-label">100 %</span>
+        <svg class="chev" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5l3 3 3-3" fill="none" stroke="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="panel panel-left" aria-label="Panneau des calques">
+      <div class="panel-tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-left-tab="layers">Calques</button>
+        <button class="tab" role="tab" aria-selected="false" data-left-tab="assets">Ressources</button>
+      </div>
+      <div id="left-layers">
+        <div class="pages-section">
+          <div class="section-head">
+            <button id="pages-toggle" class="ghost-btn" aria-expanded="true">
+              <svg class="chev" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.5l3 3 3-3" fill="none" stroke="currentColor"/></svg>
+              <span>Pages</span>
+            </button>
+            <button id="page-add" class="icon-btn" aria-label="Ajouter une page" data-tip="Ajouter une page">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" fill="none"/></svg>
+            </button>
+          </div>
+          <ul id="pages-list" role="listbox" aria-label="Pages"></ul>
+        </div>
+        <div class="layers-section">
+          <ul id="layers-list" role="tree" aria-label="Calques"></ul>
+        </div>
+      </div>
+      <div id="left-assets" class="empty-tab" hidden>
+        <p>Aucune ressource pour le moment.</p>
+        <p class="hint">Les composants publiés apparaîtront ici.</p>
+      </div>
+    </aside>
+
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="canvas" tabindex="0" aria-label="Canevas de design"></canvas>
+      <div id="text-edit-layer"></div>
+    </div>
+
+    <aside class="panel panel-right" aria-label="Panneau des propriétés">
+      <div class="panel-tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-right-tab="design">Design</button>
+        <button class="tab" role="tab" aria-selected="false" data-right-tab="prototype">Prototype</button>
+      </div>
+      <div id="props" class="props"></div>
+      <div id="right-prototype" class="empty-tab" hidden>
+        <p>Aucune interaction.</p>
+        <p class="hint">Sélectionnez un objet pour créer des connexions de prototype.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="popup-menu" class="menu" hidden role="menu"></div>
+
+  <dialog id="shortcuts-dialog" aria-label="Raccourcis clavier">
+    <div class="dialog-head">
+      <h2>Raccourcis clavier</h2>
+      <button class="icon-btn" id="shortcuts-close" aria-label="Fermer">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" fill="none"/></svg>
+      </button>
+    </div>
+    <table>
+      <tr><td>V</td><td>Déplacer</td><td>H</td><td>Main</td></tr>
+      <tr><td>F</td><td>Frame</td><td>R</td><td>Rectangle</td></tr>
+      <tr><td>O</td><td>Ellipse</td><td>L</td><td>Ligne</td></tr>
+      <tr><td>T</td><td>Texte</td><td>Suppr</td><td>Supprimer</td></tr>
+      <tr><td>Ctrl Z</td><td>Annuler</td><td>Ctrl ⇧ Z</td><td>Rétablir</td></tr>
+      <tr><td>Ctrl C / V</td><td>Copier / Coller</td><td>Ctrl D</td><td>Dupliquer</td></tr>
+      <tr><td>Ctrl A</td><td>Tout sélectionner</td><td>Alt + glisser</td><td>Dupliquer en déplaçant</td></tr>
+      <tr><td>Flèches</td><td>Décaler de 1 px</td><td>⇧ Flèches</td><td>Décaler de 10 px</td></tr>
+      <tr><td>Ctrl ] / [</td><td>Avancer / Reculer</td><td>Ctrl Alt ] / [</td><td>Premier / Arrière-plan</td></tr>
+      <tr><td>Espace + glisser</td><td>Déplacer la vue</td><td>Ctrl + molette</td><td>Zoom</td></tr>
+      <tr><td>⇧ 1</td><td>Ajuster au contenu</td><td>⇧ 2</td><td>Zoom sur la sélection</td></tr>
+      <tr><td>⇧ 0</td><td>Zoom à 100 %</td><td>Double-clic</td><td>Modifier le texte</td></tr>
+    </table>
+  </dialog>
+
+  <input type="file" id="file-open" hidden accept="application/json,.json">
+
+  <script src="js/state.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

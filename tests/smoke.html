@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Tests de fumée</title></head>
+<body>
+<iframe id="app" src="../index.html" style="width:1400px;height:900px"></iframe>
+<pre id="out"></pre>
+<script>
+const out = [];
+const t = (name, cond) => out.push((cond ? 'PASS' : 'FAIL') + ' ' + name);
+
+const frame = document.getElementById('app');
+frame.addEventListener('load', () => {
+  setTimeout(() => {
+    const W = frame.contentWindow;
+    const FC = W.FC;
+    try {
+      W.localStorage.clear();
+
+      t('FC global présent', !!FC && !!FC.state);
+      t('document initial : 2 frames', FC.page().children.length === 2);
+      t('zoom initial raisonnable', FC.state.viewport.zoom > 0.1 && FC.state.viewport.zoom <= 1.5);
+
+      // Création d'un rectangle
+      const r = FC.createNode('rect', { x: 3000, y: 100, w: 200, h: 120, fill: '#ff0000' });
+      FC.page().children.push(r);
+      FC.commit();
+      t('rectangle créé', !!FC.node(r.id));
+
+      // Hit test
+      const hit = FC.hitTest(3100, 160);
+      t('hitTest trouve le rectangle', hit && hit.id === r.id);
+      t('hitTest vide hors objets', FC.hitTest(9000, 9000) === null);
+
+      // Hit test dans une frame (enfant prioritaire)
+      const inFrame = FC.hitTest(400, 30); // Navigation du frame Desktop
+      t('hitTest enfant de frame', inFrame && inFrame.name === 'Navigation');
+
+      // Sélection + bbox
+      FC.setSelection([r.id]);
+      const b = FC.selectionBBox();
+      t('selectionBBox correcte', b.x === 3000 && b.w === 200);
+
+      // Duplication
+      FC.duplicateSelection(10);
+      FC.commit();
+      const dup = FC.selectedNodes()[0];
+      t('duplication décalée', dup && dup.id !== r.id && dup.x === 3010);
+
+      // Undo/redo
+      const countBefore = FC.page().children.length;
+      FC.undo();
+      t('undo retire la copie', FC.page().children.length === countBefore - 1);
+      FC.redo();
+      t('redo la restaure', FC.page().children.length === countBefore);
+
+      // Suppression
+      FC.setSelection([dup.id]);
+      FC.deleteSelection();
+      t('suppression', !FC.node(dup.id));
+
+      // Reparentage : déplacer le rect dans la frame Desktop
+      r.x = 100; r.y = 100;
+      FC.reparent(r);
+      const desktop = FC.page().children.find(n => n.name === 'Desktop');
+      t('reparentage dans la frame', desktop.children.some(n => n.id === r.id));
+
+      // Re-sortie de la frame
+      r.x = 5000;
+      FC.reparent(r);
+      t('reparentage hors frame', FC.page().children.some(n => n.id === r.id));
+
+      // Texte : mesure automatique
+      const txt = FC.createNode('text', { x: 0, y: 2000, text: 'Bonjour', fontSize: 20 });
+      FC.page().children.push(txt);
+      FC.autosizeText(txt);
+      t('texte auto-dimensionné', txt.w > 20 && txt.h >= 25);
+
+      // Rotation : bbox élargie
+      const rot = FC.createNode('rect', { x: 0, y: 3000, w: 100, h: 50, rotation: 90 });
+      const rb = FC.nodeBBox(rot);
+      t('bbox avec rotation 90°', Math.abs(rb.w - 50) < 0.01 && Math.abs(rb.h - 100) < 0.01);
+
+      // Ligne : hit test sur segment
+      const ln = FC.createNode('line', { x: 0, y: 4000, w: 100, h: 0, strokeWeight: 2 });
+      FC.page().children.push(ln);
+      t('hitTest ligne (dessus)', FC.hitNode(ln, 50, 4000.5, 4));
+      t('hitTest ligne (loin)', !FC.hitNode(ln, 50, 4030, 4));
+
+      // Conversions écran/monde
+      const p = FC.worldToScreen(123, 456);
+      const wpt = FC.screenToWorld(p.x, p.y);
+      t('aller-retour monde/écran', Math.abs(wpt.x - 123) < 1e-6 && Math.abs(wpt.y - 456) < 1e-6);
+
+      // Zoom
+      FC.setZoom(2, { x: 100, y: 100 });
+      t('setZoom appliqué', FC.state.viewport.zoom === 2);
+
+      // Alignement de 2 objets
+      const a1 = FC.createNode('rect', { x: 0, y: 5000, w: 50, h: 50 });
+      const a2 = FC.createNode('rect', { x: 200, y: 5100, w: 50, h: 50 });
+      FC.page().children.push(a1, a2);
+      FC.setSelection([a1.id, a2.id]);
+      FC.alignSelection('left');
+      t('alignement à gauche', a1.x === 0 && a2.x === 0);
+
+      // Sérialisation
+      const snap = FC.snapshot();
+      t('snapshot sérialisable', typeof snap === 'string' && JSON.parse(snap).doc.pages.length >= 1);
+
+      W.localStorage.clear();
+    } catch (err) {
+      out.push('FAIL exception: ' + err.message + '\n' + err.stack);
+    }
+    document.getElementById('out').textContent = out.join('\n') + '\nDONE';
+  }, 600);
+});
+</script>
+</body>
+</html>
